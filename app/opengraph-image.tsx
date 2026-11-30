@@ -6,11 +6,11 @@ export const contentType = "image/png";
 
 // Mesmas cores de app/globals.css; o gerador de imagem não lê variáveis CSS.
 const colors = {
-  background: "#1c1917",
+  background: "#0b1a2e",
   card: "#292524",
-  foreground: "#e7e0d8",
+  foreground: "#e8eef6",
   muted: "#a8a29e",
-  primary: "#c4572a",
+  primary: "#6fa8dc",
   border: "rgba(231, 224, 216, 0.1)",
 };
 
