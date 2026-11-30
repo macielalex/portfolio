@@ -100,6 +100,8 @@ const translations = {
         title: "IA no trabalho, não no pitch",
         description:
           "Na Fiibo, IA virou ferramenta de engenharia: ajuda a sustentar o app em produção e responde perguntas do negócio. Não é demo que só funciona no slide.",
+        platform:
+          "Criei uma plataforma de agentes sobre Claude Code que apoia a engenharia e a sustentação de um app em produção: investiga ocorrências, responde perguntas do negócio e automatiza tarefas repetitivas.",
         rag: {
           title: "RAG local para sustentação",
           text: "Ollama com embeddings nomic-embed-text, Qdrant, reranking e Dify, montado para executar ações de sustentação do app.",
@@ -417,6 +419,8 @@ const translations = {
         title: "AI at work, not in the pitch",
         description:
           "At Fiibo, AI became an engineering tool: it helps support the app in production and answers business questions. Not a demo that only works on a slide.",
+        platform:
+          "I built an agent platform on Claude Code that supports the engineering and support of a production app: it investigates incidents, answers business questions and automates repetitive tasks.",
         rag: {
           title: "Local RAG for app support",
           text: "Ollama with nomic-embed-text embeddings, Qdrant, reranking and Dify, built to run support actions on the app.",

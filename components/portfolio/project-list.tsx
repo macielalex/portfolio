@@ -14,6 +14,7 @@ type Link = { label: string; href: string; ariaLabel?: string };
 type Project = {
   name: string;
   body: string;
+  followUp?: string;
   result?: string;
   links: Link[];
 };
@@ -45,12 +46,6 @@ export function ProjectList() {
   // Ordem por prioridade: backend e arquitetura primeiro.
   const projects: Project[] = [
     {
-      name: t.projects.agentsOffice.title,
-      body: t.projects.agentsOffice.description,
-      result: t.projects.agentsOffice.architecture,
-      links: [{ label: t.projects.agentsOffice.githubLabel, href: OFFICE_REPO_URL, ariaLabel: t.projects.agentsOffice.githubAriaLabel }],
-    },
-    {
       name: t.projects.whitelabel.title,
       body: t.projects.whitelabel.description,
       result: isPt
@@ -64,6 +59,7 @@ export function ProjectList() {
     {
       name: t.projects.ai.title,
       body: t.projects.ai.description,
+      followUp: t.projects.ai.platform,
       result: `${t.projects.ai.rag.title}: ${t.projects.ai.rag.text} ${t.projects.ai.agents.title}: ${t.projects.ai.agents.text} ${t.projects.ai.analytics.title}: ${t.projects.ai.analytics.text}`,
       links: [],
     },
@@ -79,6 +75,12 @@ export function ProjectList() {
         { label: t.projects.scoreboard.liveLabel, href: SCOREBOARD_LIVE_URL, ariaLabel: t.projects.scoreboard.liveAriaLabel },
         { label: t.projects.scoreboard.githubLabel, href: SCOREBOARD_REPO_URL, ariaLabel: t.projects.scoreboard.githubAriaLabel },
       ],
+    },
+    {
+      name: t.projects.agentsOffice.title,
+      body: t.projects.agentsOffice.description,
+      result: t.projects.agentsOffice.architecture,
+      links: [{ label: t.projects.agentsOffice.githubLabel, href: OFFICE_REPO_URL, ariaLabel: t.projects.agentsOffice.githubAriaLabel }],
     },
   ];
 
@@ -103,6 +105,7 @@ export function ProjectList() {
             <li key={project.name} className="border-t border-border py-10 first:border-t-0 first:pt-0">
               <h3 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{project.name}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{project.body}</p>
+              {project.followUp && <p className="mt-3 leading-relaxed text-muted-foreground">{project.followUp}</p>}
               {project.result && <p className="mt-3 leading-relaxed text-foreground/90">{project.result}</p>}
               <LinkRow links={project.links} />
             </li>
