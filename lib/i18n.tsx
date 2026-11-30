@@ -18,17 +18,30 @@ const translations = {
       availability:
         "Aberto para freelas e CLT remoto — prefiro projeto com problema real a pitch bonito.",
       title: "Dev full stack que veio do chão de fábrica",
+      highlight: "Node.js/TypeScript em produção, Flutter com 10+ marcas e IA aplicada à sustentação",
       subtitle:
-        "Começo pelo que trava o negócio. Foi o que aprendi em anos dentro da operação de clientes, implantando ERP e WMS, e é assim que hoje construo produto para 80 mil+ pessoas.",
+        "Construo APIs e serviços em Node.js e TypeScript, com arquitetura em camadas, filas, testes e observabilidade. Há mais de 4 anos também sustento um app Flutter em produção, com 80 mil+ usuários e 10+ marcas.",
       cta: "Ver o que ando fazendo",
     },
     voice: {
       title: "O que eu penso sobre desenvolvimento em 2026",
-      body:
-        "Não gosto de side project que morre no Figma. O PhoneMidiaEasy surgiu porque um cliente precisava tocar mídia no carro sem internet — não porque eu queria ter um app na loja. Na Fiibo, aprendi que whitelabel não é só trocar cor: é não quebrar dez marcas quando você corrige um bug na undécima. E sim, ainda acho que Flutter faz sentido para produto sério — mas só se você mede o que acontece depois do deploy, não só se o build passou. O mesmo vale para a API que sustenta o app: métrica de produção importa mais do que a camada que você mostra no pitch.",
+      body: [
+        "Prefiro side project que chega à produção, e meço o que acontece depois do deploy.",
+        "Sou desenvolvedor full stack com 17 anos de TI, do levantamento de regras de negócio na implantação de ERP e WMS à engenharia de software. Projeto sistemas que precisam funcionar depois do go-live: APIs com contrato documentado em Swagger/OpenAPI, filas com retry e DLQ, e decisões estruturais registradas em ADRs.",
+        "Na Fiibo, cuido de um app Flutter com 10+ marcas em uma única base. Uma correção na décima primeira marca não pode quebrar as outras dez. Por isso, testes em camadas (mais de 1.100 casos) e observabilidade (OpenTelemetry, Crashlytics, GA4) fazem parte da entrega, não são uma etapa posterior.",
+        "Flutter faz sentido para produto sério, mas o critério é o comportamento em produção, não o build verde. Vale o mesmo para a API que sustenta o app: a métrica de produção importa mais do que a camada que aparece na apresentação.",
+      ],
     },
     projects: {
       title: "O que ando construindo",
+      stats: [
+        { value: "80k+", label: "beneficiários ativos" },
+        { value: "10+", label: "marcas no mesmo código" },
+        { value: "71%", label: "retenção em 28 dias" },
+        { value: "13:24", label: "tempo médio por sessão" },
+        { value: "1.100+", label: "testes automatizados no app" },
+        { value: "17", label: "anos em TI, do ERP ao código" },
+      ],
       whitelabel: {
         title: "Um app, dez marcas",
         description:
@@ -92,7 +105,7 @@ const translations = {
         },
         agents: {
           title: "Agentes com Claude Code",
-          text: "9 agentes, 42 skills e hooks orquestrados no Claude Code, mais servidores MCP próprios.",
+          text: "9 agentes, 42 skills e hooks orquestrados no Claude Code e no Cursor, mais servidores MCP próprios.",
         },
         analytics: {
           title: "Analytics conversacional",
@@ -105,6 +118,8 @@ const translations = {
         badge: "Projeto pessoal",
         description:
           "Seis agentes de IA agendados (cinco ativos) acompanham finanças pessoais: diário, leitor de faturas, semanal, previsão, estratégia e lembretes. Cada agente é dono de um campo do banco compartilhado e só escreve se a versão que leu ainda for a atual.",
+        architecture:
+          "Agentes coordenados por um banco compartilhado: cada um escreve só no seu campo e só se a versão lida ainda for a atual. TypeScript strict com 24 testes Vitest e CI com gitleaks.",
         rulesLabel: "Proibido por regra:",
         rules: "pagar, transferir, contratar crédito, excluir ou responder e-mail.",
         deepDiveLabel: "Por baixo dos panos:",
@@ -135,24 +150,34 @@ const translations = {
       },
     },
     stack: {
-      title: "Ferramentas que uso no dia a dia",
-      mobile: {
-        title: "Mobile e front-end",
-        subtitle: "Onde passo a maior parte do tempo",
-        items: ["Flutter", "Dart", "React", "React Native", "Kotlin (Android)", "Shorebird OTA"],
+      title: "Stack por área",
+      architecture: {
+        title: "Backend, filas e nuvem",
+        items: ["AWS SQS (consumidores idempotentes, retry e DLQ)", "BullMQ", "Socket.io para tempo real", "AWS Cognito, S3 e LocalStack", "PostgreSQL, Prisma e Redis"],
       },
       backend: {
         title: "Backend e APIs",
-        subtitle: "O que sustenta o produto",
-        items: ["Node.js", "TypeScript", "Prisma", "PostgreSQL", "Swagger/OpenAPI", "Microsserviços", "AWS (Cognito, SQS)", "Firebase"],
+        items: ["Node.js", "TypeScript", "NestJS", "Express", "Swagger/OpenAPI", "Microsserviços", "JWT", "Zod"],
+      },
+      cloud: {
+        title: "Monitoramento e observabilidade",
+        items: ["OpenTelemetry", "Jaeger", "Groundcover APM", "New Relic", "Google Analytics 4", "Firebase Crashlytics"],
       },
       delivery: {
-        title: "CI/CD e entrega",
-        items: ["Bitbucket Pipelines", "GitHub Actions", "Fastlane", "Docker"],
+        title: "Testes e entrega",
+        items: ["Jest", "Vitest", "GitHub Actions", "GitLab CI", "Bitbucket Pipelines", "Fastlane", "Docker"],
+      },
+      ai: {
+        title: "IA",
+        items: ["Claude Code", "Cursor", "Servidores MCP próprios", "RAG local com Ollama", "Qdrant", "Dify", "Embeddings"],
+      },
+      mobile: {
+        title: "Mobile e front-end",
+        items: ["Flutter", "Dart", "Kotlin (Android)", "Shorebird OTA", "React", "React Native", "Chakra UI", "Axios"],
       },
       observability: {
-        title: "Dados e monitoramento",
-        items: ["Google Analytics 4", "Firebase Crashlytics", "New Relic", "groundcover APM", "Looker Studio"],
+        title: "Dados e BI",
+        items: ["BigQuery", "Looker Studio"],
       },
       enterprise: {
         title: "Sistemas legados",
@@ -163,50 +188,88 @@ const translations = {
       title: "Experiência",
       current: "Atual",
       fiibo: {
-        role: "Desenvolvedor Full Stack Sênior",
-        company: "Fiibo",
-        period: "fev/2022 – presente",
+        role: "Desenvolvedor Full Stack Sênior | Flutter e Node.js",
+        company: "Fiibo · Tempo integral · Fortaleza, CE · Híbrido",
+        period: "mar/2022 – presente",
         badge: "",
-        description: "Benefícios corporativos — app whitelabel com 10+ marcas em produção.",
+        description: "",
         bullets: [
-          "Mesmo código Flutter, marcas diferentes (Fiibo, FIEC, XP, Doctorclin…)",
-          "Montei pipeline de GA4 e Crashlytics para parar de adivinhar bug em produção",
-          "Arquitetura modular com Provider, migrando para Clean Architecture aos poucos",
-          "APIs em Node.js, TypeScript, Prisma e PostgreSQL, com integrações com Amazon Cognito, HubSpot e AWS SQS, e portais em React",
-          "Configurei os pipelines de build e release (Bitbucket Pipelines, Fastlane) e o deploy OTA com Shorebird, com scripts de pré-release",
-          "Código nativo Android em Kotlin e Remote Config para forçar atualização",
-          "Suíte com mais de 1.100 testes (unitários, de widget e de integração)",
+          "Desenvolvedor principal do app Flutter da plataforma (80 mil+ usuários) desde 2023, com 10+ flavors whitelabel em uma única base de código",
+          "APIs em Node.js/TypeScript com Prisma e PostgreSQL, integrações com Amazon Cognito, HubSpot e AWS SQS, e portais em React",
+          "Consumidores SQS idempotentes, com retry e DLQ, para processar lotes de faturas na integração com o ERP",
+          "Monitoramento de APIs com OpenTelemetry e Jaeger, separando falhas da Fiibo das falhas do cliente; ocorrências no backend identificadas com Groundcover e New Relic",
+          "RAG local com Ollama, Qdrant e reranking para sustentação do app; servidores MCP próprios e agentes com Claude Code",
+          "Pipelines de build e release com Bitbucket Pipelines, Fastlane e Shorebird",
+          "Backend em camadas (entrada, caso de uso e repositório), com decisões estruturais registradas em ADRs",
+          "APIs em NestJS e Express, com autenticação e permissões por JWT e validação com Zod",
+          "Cache em Redis, filas com BullMQ e comunicação em tempo real com Socket.io",
+          "Armazenamento de documentos em AWS S3",
+          "Testes unitários e de integração (Jest) no backend e no app Flutter, com mais de 1.100 casos",
+          "Portal administrativo em React com Chakra UI",
+        ],
+      },
+      avenida: {
+        role: "Desenvolvedor Flutter",
+        company: "Grupo Avenida (Lojas Avenida e Giovanna Calçados) · Remoto",
+        period: "nov/2022 – nov/2023",
+        description: "",
+        bullets: [
+          "Desenvolvi o aplicativo da empresa do zero em Flutter/Dart e entreguei a primeira versão no prazo",
+          "Criei um sistema de ponto de venda (PDV) em Flutter/Dart para as lojas físicas",
+          "Atuei no design e na implementação de UX/UI do aplicativo",
+          "Integrei o PDV a microsserviços em Spring para gestão de contas, notas fiscais e transações financeiras",
+          "Desenvolvi integrações com bibliotecas de terceiros e motores fiscais em C, com paralelismo para ganho de desempenho",
         ],
       },
       wms: {
-        role: "Product Owner e Desenvolvedor Flutter",
-        company: "WMS Expert",
-        period: "jul/2016 – jan/2022",
+        role: "Desenvolvedor de apps",
+        company: "WMS Expert · Tempo integral · Fortaleza, CE",
+        period: "jan/2020 – mar/2022",
+        description:
+          "Stack: Flutter, React Native, Firebase, geolocalização, SQLite, SQL Server/Oracle, Node.js (endpoints para dashboards), React (single pages para dashboards), Figma, Git/GitFlow, metodologias ágeis.",
+        bullets: [],
+      },
+      wmsCoord: {
+        role: "Coordenador de implantação",
+        company: "WMS Expert · Tempo integral · Fortaleza e região",
+        period: "jul/2018 – jan/2020",
         description: "",
         bullets: [
-          "Fazia a ponte entre operação do cliente e o time de dev",
-          "Implantação em fábrica e distribuidor — prazo apertado, usuário impaciente",
-          "SQL Server e integrações que ninguém documentou direito",
+          "Acompanhamento de projetos de implantação e da equipe de implantação",
+          "Levantamento de processos de negócio e de requisitos de software",
+          "Condução de kick-offs, entregas e homologações de projetos",
+          "Testes unitários e treinamento de usuários",
+        ],
+      },
+      wmsConsult: {
+        role: "Consultor de Implantação WMS",
+        company: "WMS Expert · Tempo integral · Fortaleza",
+        period: "jul/2016 – jul/2018",
+        description: "",
+        bullets: [
+          "Levantamento de processos de negócio e de requisitos de software",
+          "Testes unitários e treinamento de usuários",
+          "Condução de kick-offs, entregas e homologações de projetos",
         ],
       },
       lux: {
-        role: "Analista de Implantação (ERP)",
-        company: "LUX Sistemas",
-        period: "abr/2013 – fev/2016",
+        role: "Analista de Implantação ERP",
+        company: "LUX Sistemas · Fortaleza e região",
+        period: "ago/2013 – jan/2016",
         description: "",
         bullets: [
-          "Levantamento de regra de negócio em indústria — chão de fábrica, não slide",
-          "Oracle PL/SQL e modelagem quando o ERP não fazia o que o cliente jurava que fazia",
-          "Documentação técnica para quem vinha depois (incluindo eu mesmo)",
+          "Atendimento ao cliente, levantamento de requisitos e configuração de processos no ERP",
+          "Conhecimento de processos de vendas, produção, montagem de carga, estoque e expedição na indústria e no comércio",
+          "Administração de SGBD (SQL Server: backup, restore, novas instâncias), T-SQL e lógica de programação",
         ],
       },
       shalom: {
         role: "Analista de Suporte ERP",
-        company: "Comunidade Católica Shalom",
-        period: "2009 – 2013",
+        company: "Comunidade Católica Shalom · Aquiraz, CE",
+        period: "abr/2009 – ago/2013",
         description: "",
         bullets: [
-          "Onde tudo começou: suporte a sistemas ERP no dia a dia",
+          "Suporte ao sistema ERP Lux Prime no dia a dia",
           "Manutenção de banco de dados SQL Server (T-SQL)",
           "Implantação de novas rotinas no ERP",
         ],
@@ -215,6 +278,7 @@ const translations = {
     education: {
       title: "Formação",
       inProgress: "Em andamento",
+      completed: "Concluída",
       si: {
         degree: "Bacharelado em Sistemas de Informação",
         institution: "Estácio",
@@ -222,6 +286,10 @@ const translations = {
       adm: {
         degree: "Bacharelado em Administração Pública",
         institution: "UFC — Universidade Federal do Ceará",
+      },
+      cloud: {
+        degree: "Especialização em Projetos de Cloud Computing (390h)",
+        institution: "Centro Universitário União das Américas / Descomplica",
       },
       spec: {
         degree: "Pós-graduação em Engenharia de Software",
@@ -266,17 +334,30 @@ const translations = {
       availability:
         "Open to freelance and remote full-time — I prefer real problems over polished pitches.",
       title: "A full stack dev who came from the factory floor",
+      highlight: "Node.js/TypeScript in production, Flutter with 10+ brands and AI applied to app support",
       subtitle:
-        "I start with what's holding the business back. I learned that from years inside client operations, rolling out ERP and WMS, and it's how I build a product used by 80,000+ people today.",
+        "I build APIs and services in Node.js and TypeScript, with layered architecture, queues, tests and observability. For over 4 years I've also kept a Flutter app in production, with 80,000+ users and 10+ brands.",
       cta: "See what I'm building",
     },
     voice: {
       title: "What I think about development in 2026",
-      body:
-        "I don't like side projects that die in Figma. PhoneMidiaEasy started because a client needed offline media in their car — not because I wanted an app on the store. At Fiibo, I learned whitelabel isn't just swapping colors: it's not breaking ten brands when you fix a bug in the eleventh. And yes, I still think Flutter makes sense for serious products — but only if you measure what happens after deploy, not just whether the build passed. The same goes for the API behind the app: production metrics matter more than the layer you show in the pitch.",
+      body: [
+        "I prefer side projects that reach production, and I measure what happens after deploy.",
+        "I'm a full stack developer with 17 years in IT, from mapping business rules during ERP and WMS rollouts to software engineering. I design systems that must keep working after go-live: APIs with documented contracts (Swagger/OpenAPI), queues with retry and DLQ, and architecture decisions recorded as ADRs.",
+        "At Fiibo, I own a Flutter app with 10+ brands in a single codebase. A fix in the eleventh brand must not break the other ten. That's why layered testing (over 1,100 cases) and observability (OpenTelemetry, Crashlytics, GA4) are part of delivery, not a step afterward.",
+        "Flutter makes sense for serious products, but the criterion is behavior in production, not a green build. The same goes for the API behind the app: production metrics matter more than the layer shown in the pitch.",
+      ],
     },
     projects: {
       title: "What I'm building",
+      stats: [
+        { value: "80k+", label: "active beneficiaries" },
+        { value: "10+", label: "brands on one codebase" },
+        { value: "71%", label: "28-day retention" },
+        { value: "13:24", label: "avg. session time" },
+        { value: "1.100+", label: "automated tests in the app" },
+        { value: "17", label: "years in IT, from ERP to code" },
+      ],
       whitelabel: {
         title: "One app, ten brands",
         description:
@@ -340,7 +421,7 @@ const translations = {
         },
         agents: {
           title: "Agents with Claude Code",
-          text: "9 agents, 42 skills and hooks orchestrated in Claude Code, plus my own MCP servers.",
+          text: "9 agents, 42 skills and hooks orchestrated in Claude Code and Cursor, plus my own MCP servers.",
         },
         analytics: {
           title: "Conversational analytics",
@@ -353,6 +434,8 @@ const translations = {
         badge: "Personal project",
         description:
           "Six scheduled AI agents (five active) track personal finances: daily, invoice reader, weekly, forecast, strategy and reminders. Each agent owns one field of the shared store and only writes if the version it read is still current.",
+        architecture:
+          "Agents coordinated through a shared store: each one writes only to its own field, and only if the version it read is still current. Strict TypeScript with 24 Vitest tests and CI with gitleaks.",
         rulesLabel: "Forbidden by rule:",
         rules: "paying, transferring, taking credit, deleting or replying to email.",
         deepDiveLabel: "Under the hood:",
@@ -383,24 +466,34 @@ const translations = {
       },
     },
     stack: {
-      title: "Tools I use day to day",
-      mobile: {
-        title: "Mobile & front-end",
-        subtitle: "Where I spend most of my time",
-        items: ["Flutter", "Dart", "React", "React Native", "Kotlin (Android)", "Shorebird OTA"],
+      title: "Stack by area",
+      architecture: {
+        title: "Backend, queues and cloud",
+        items: ["AWS SQS (idempotent consumers, retry and DLQ)", "BullMQ", "Socket.io for real time", "AWS Cognito, S3 and LocalStack", "PostgreSQL, Prisma and Redis"],
       },
       backend: {
         title: "Backend & APIs",
-        subtitle: "What keeps the product running",
-        items: ["Node.js", "TypeScript", "Prisma", "PostgreSQL", "Swagger/OpenAPI", "Microservices", "AWS (Cognito, SQS)", "Firebase"],
+        items: ["Node.js", "TypeScript", "NestJS", "Express", "Swagger/OpenAPI", "Microservices", "JWT", "Zod"],
+      },
+      cloud: {
+        title: "Monitoring & observability",
+        items: ["OpenTelemetry", "Jaeger", "Groundcover APM", "New Relic", "Google Analytics 4", "Firebase Crashlytics"],
       },
       delivery: {
-        title: "CI/CD & delivery",
-        items: ["Bitbucket Pipelines", "GitHub Actions", "Fastlane", "Docker"],
+        title: "Testing & delivery",
+        items: ["Jest", "Vitest", "GitHub Actions", "GitLab CI", "Bitbucket Pipelines", "Fastlane", "Docker"],
+      },
+      ai: {
+        title: "AI",
+        items: ["Claude Code", "Cursor", "Own MCP servers", "Local RAG with Ollama", "Qdrant", "Dify", "Embeddings"],
+      },
+      mobile: {
+        title: "Mobile & front-end",
+        items: ["Flutter", "Dart", "Kotlin (Android)", "Shorebird OTA", "React", "React Native", "Chakra UI", "Axios"],
       },
       observability: {
-        title: "Data & monitoring",
-        items: ["Google Analytics 4", "Firebase Crashlytics", "New Relic", "groundcover APM", "Looker Studio"],
+        title: "Product data & BI",
+        items: ["BigQuery", "Looker Studio"],
       },
       enterprise: {
         title: "Legacy systems",
@@ -411,50 +504,88 @@ const translations = {
       title: "Experience",
       current: "Current",
       fiibo: {
-        role: "Senior Full Stack Developer",
-        company: "Fiibo",
-        period: "Feb 2022 – present",
+        role: "Senior Full Stack Developer | Flutter & Node.js",
+        company: "Fiibo · Full-time · Fortaleza, CE · Hybrid",
+        period: "Mar 2022 – present",
         badge: "",
-        description: "Corporate benefits — whitelabel app with 10+ brands in production.",
+        description: "",
         bullets: [
-          "Same Flutter codebase, different brands (Fiibo, FIEC, XP, Doctorclin…)",
-          "Built GA4 and Crashlytics pipeline to stop guessing production bugs",
-          "Modular architecture with Provider, gradually migrating to Clean Architecture",
-          "APIs in Node.js, TypeScript, Prisma and PostgreSQL, integrating Amazon Cognito, HubSpot and AWS SQS, plus React portals",
-          "Set up build and release pipelines (Bitbucket Pipelines, Fastlane) and OTA deploys with Shorebird, with pre-release scripts",
-          "Native Android code in Kotlin and Remote Config to force updates",
-          "Test suite with 1,100+ cases (unit, widget and integration)",
+          "Lead developer of the Flutter app (80,000+ users) since 2023, with 10+ whitelabel flavors on a single codebase",
+          "APIs in Node.js/TypeScript with Prisma and PostgreSQL, integrations with Amazon Cognito, HubSpot and AWS SQS, and React portals",
+          "Idempotent SQS consumers with retry and DLQ, processing invoice batches for the ERP integration",
+          "API monitoring with OpenTelemetry and Jaeger, separating Fiibo failures from client failures; backend incidents identified with Groundcover and New Relic",
+          "Local RAG with Ollama, Qdrant and reranking for app support; own MCP servers and agents with Claude Code",
+          "Build and release pipelines with Bitbucket Pipelines, Fastlane and Shorebird",
+          "Layered backend (entry, use case and repository), with structural decisions recorded as ADRs",
+          "APIs in NestJS and Express, with JWT authentication and permissions and Zod validation",
+          "Redis caching, BullMQ queues and real-time communication with Socket.io",
+          "Document storage on AWS S3",
+          "Unit and integration tests (Jest) in the backend and the Flutter app, with 1,100+ cases",
+          "Admin portal in React with Chakra UI",
+        ],
+      },
+      avenida: {
+        role: "Flutter Developer",
+        company: "Grupo Avenida (Lojas Avenida and Giovanna Calçados) · Remote",
+        period: "Nov 2022 – Nov 2023",
+        description: "",
+        bullets: [
+          "Built the company's app from scratch in Flutter/Dart and delivered the first version on time",
+          "Created a point-of-sale (POS) system in Flutter/Dart for the physical stores",
+          "Worked on UX/UI design and implementation of the app",
+          "Integrated the POS with Spring microservices for account management, invoices and financial transactions",
+          "Built integrations with third-party libraries and tax engines in C, with parallelism for performance gains",
         ],
       },
       wms: {
-        role: "Product Owner & Flutter Developer",
-        company: "WMS Expert",
-        period: "Jul 2016 – Jan 2022",
+        role: "App Developer",
+        company: "WMS Expert · Full-time · Fortaleza, CE",
+        period: "Jan 2020 – Mar 2022",
+        description:
+          "Stack: Flutter, React Native, Firebase, geolocation, SQLite, SQL Server/Oracle, Node.js (dashboard endpoints), React (single-page dashboards), Figma, Git/GitFlow, agile methodologies.",
+        bullets: [],
+      },
+      wmsCoord: {
+        role: "Implementation Coordinator",
+        company: "WMS Expert · Full-time · Fortaleza and region",
+        period: "Jul 2018 – Jan 2020",
         description: "",
         bullets: [
-          "Bridge between client operations and the dev team",
-          "Rollouts at factories and distributors — tight deadlines, impatient users",
-          "SQL Server and integrations nobody documented properly",
+          "Led implementation projects and the implementation team",
+          "Business process and software requirements gathering",
+          "Ran kick-offs, deliveries and project acceptance (homologation)",
+          "Unit testing and user training",
+        ],
+      },
+      wmsConsult: {
+        role: "WMS Implementation Consultant",
+        company: "WMS Expert · Full-time · Fortaleza",
+        period: "Jul 2016 – Jul 2018",
+        description: "",
+        bullets: [
+          "Business process and software requirements gathering",
+          "Unit testing and user training",
+          "Ran kick-offs, deliveries and project acceptance (homologation)",
         ],
       },
       lux: {
         role: "ERP Implementation Analyst",
-        company: "LUX Sistemas",
-        period: "Apr 2013 – Feb 2016",
+        company: "LUX Sistemas · Fortaleza and region",
+        period: "Aug 2013 – Jan 2016",
         description: "",
         bullets: [
-          "Business rules on the factory floor, not in slides",
-          "Oracle PL/SQL and modeling when the ERP didn't do what sales promised",
-          "Technical docs for whoever came next (including future me)",
+          "Client support, requirements gathering and ERP process configuration",
+          "Know-how in sales, production, load assembly, inventory and shipping in industry and retail",
+          "SQL Server administration (backup, restore, new instances), T-SQL and programming logic",
         ],
       },
       shalom: {
         role: "ERP Support Analyst",
-        company: "Comunidade Católica Shalom",
-        period: "2009 – 2013",
+        company: "Comunidade Católica Shalom · Aquiraz, CE",
+        period: "Apr 2009 – Aug 2013",
         description: "",
         bullets: [
-          "Where it all started: day-to-day ERP support",
+          "Day-to-day support for the Lux Prime ERP",
           "SQL Server (T-SQL) database maintenance",
           "Rolling out new routines in the ERP",
         ],
@@ -463,6 +594,7 @@ const translations = {
     education: {
       title: "Education",
       inProgress: "In progress",
+      completed: "Completed",
       si: {
         degree: "Bachelor in Information Systems",
         institution: "Estácio",
@@ -470,6 +602,10 @@ const translations = {
       adm: {
         degree: "Bachelor in Public Administration",
         institution: "UFC — Federal University of Ceará",
+      },
+      cloud: {
+        degree: "Specialization in Cloud Computing Projects (390h)",
+        institution: "Centro Universitário União das Américas / Descomplica",
       },
       spec: {
         degree: "Postgraduate degree in Software Engineering",

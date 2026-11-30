@@ -58,7 +58,7 @@ export function Replica({ id }: { id: LabReplicaId }) {
       <main data-lab={id} className="relative min-h-screen bg-background">
         <Navigation />
         <div className="lab-body overflow-x-hidden">
-          <Hero showcase={id === "deploy"} />
+          <Hero />
           <Voice />
           <BentoGrid />
           <TechStack />

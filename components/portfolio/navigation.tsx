@@ -4,130 +4,82 @@ import { useState } from "react";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
 
 const Logo = () => (
-  <div className="flex items-center gap-3">
-    <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" rx="14" fill="#1c1917"/>
-      <path d="M13 50 L32 14 L51 50" stroke="#C4572A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <line x1="20" y1="37" x2="44" y2="37" stroke="#C4572A" strokeWidth="2.5" strokeLinecap="round"/>
-    </svg>
-    <span className="font-mono text-sm font-semibold tracking-tight">
-      <span className="text-white">Alex</span>
-      <span className="text-primary">Maciel</span>
-    </span>
-  </div>
+  <span className="font-display text-lg font-semibold tracking-tight text-foreground">Alex Maciel</span>
 );
-
-const navLinkClass =
-  "relative text-sm text-muted-foreground transition-colors hover:text-primary after:absolute after:bottom-[-3px] after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full";
 
 export function Navigation() {
   const { locale, setLocale, t } = useI18n();
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "#projects",   label: t.nav.projects },
-    { href: "#stack",      label: t.nav.stack },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#stack", label: t.nav.stack },
     { href: "#experience", label: t.nav.experience },
-    { href: "#education",  label: t.nav.education },
-    { href: "#contact",    label: t.nav.contact },
+    { href: "#education", label: t.nav.education },
+    { href: "#contact", label: t.nav.contact },
   ];
 
-  const LocaleSwitcher = () => (
-    <div className="flex items-center gap-1 rounded-lg border border-border bg-secondary/50 p-1">
-      <button
-        onClick={() => setLocale("pt")}
-        className={cn(
-          "rounded-md px-3 py-1.5 text-xs font-medium transition-all",
-          locale === "pt" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-        )}
-      >
-        PT
-      </button>
-      <button
-        onClick={() => setLocale("en")}
-        className={cn(
-          "rounded-md px-3 py-1.5 text-xs font-medium transition-all",
-          locale === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-        )}
-      >
-        EN
-      </button>
-    </div>
+  const localeButton = (code: "pt" | "en") => (
+    <button
+      type="button"
+      onClick={() => setLocale(code)}
+      aria-pressed={locale === code}
+      className={cn(
+        "rounded px-2 py-1 text-xs font-medium uppercase transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+        locale === code ? "text-primary" : "text-muted-foreground hover:text-foreground",
+      )}
+    >
+      {code}
+    </button>
   );
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95">
+      <nav className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6" aria-label="Principal">
+        <Link href="/" aria-label="Início">
           <Logo />
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className={navLinkClass}>
+            <a key={l.href} href={l.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               {l.label}
             </a>
           ))}
+          <div className="flex items-center gap-1 border-l border-border pl-6">
+            {localeButton("pt")}
+            {localeButton("en")}
+          </div>
         </div>
 
-        {/* Right side */}
-        <div className="flex items-center gap-3">
-          <LocaleSwitcher />
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label="Menu"
+          className="text-sm text-muted-foreground md:hidden"
+        >
+          {open ? "Fechar" : "Menu"}
+        </button>
+      </nav>
 
-          {/* Hamburger — mobile only */}
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-lg border border-border bg-secondary/50 md:hidden"
-          >
-            <motion.span
-              animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="block h-px w-4 bg-foreground origin-center"
-            />
-            <motion.span
-              animate={open ? { opacity: 0 } : { opacity: 1 }}
-              transition={{ duration: 0.15 }}
-              className="block h-px w-4 bg-foreground"
-            />
-            <motion.span
-              animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="block h-px w-4 bg-foreground origin-center"
-            />
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
-          >
-            <div className="flex flex-col px-6 py-4 gap-1">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-primary"
-                >
-                  {l.label}
-                </a>
-              ))}
+      {open && (
+        <div className="border-t border-border bg-background px-6 py-4 md:hidden">
+          <div className="flex flex-col gap-3">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground">
+                {l.label}
+              </a>
+            ))}
+            <div className="flex gap-1 pt-2">
+              {localeButton("pt")}
+              {localeButton("en")}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
