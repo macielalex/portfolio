@@ -28,7 +28,7 @@ export function TechStack() {
           {groups.map((group) => (
             <div key={group.title}>
               <dt className="font-medium text-foreground">{group.title}</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">{group.items.join(", ")}</dd>
+              <dd className="mt-2 font-mono text-sm leading-relaxed text-muted-foreground">{group.items.join(", ")}</dd>
             </div>
           ))}
         </dl>

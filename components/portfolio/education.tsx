@@ -27,7 +27,7 @@ export function Education() {
               <p className="font-medium text-foreground">
                 {item.degree}
                 {item.status && (
-                  <span className="ml-3 text-sm font-normal text-muted-foreground">{item.status}</span>
+                  <span className="ml-3 font-mono text-xs font-normal text-muted-foreground">{item.status}</span>
                 )}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>

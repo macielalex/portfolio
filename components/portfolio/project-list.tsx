@@ -93,7 +93,7 @@ export function ProjectList() {
           {t.projects.stats.map((stat) => (
             <div key={stat.label}>
               <dt className="font-display text-3xl font-semibold text-primary">{stat.value}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{stat.label}</dd>
+              <dd className="mt-1 font-mono text-xs text-muted-foreground">{stat.label}</dd>
             </div>
           ))}
         </dl>

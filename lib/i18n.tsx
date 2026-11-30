@@ -18,7 +18,8 @@ const translations = {
       availability:
         "Aberto para freelas e CLT remoto — prefiro projeto com problema real a pitch bonito.",
       title: "Dev full stack que veio do chão de fábrica",
-      highlight: "Node.js/TypeScript em produção, Flutter com 10+ marcas e IA aplicada à sustentação",
+      highlight: "Fullstack · IA aplicada",
+      stackLine: "Node.js · NestJS · RAG · Agentes",
       subtitle:
         "Construo APIs e serviços em Node.js e TypeScript, com arquitetura em camadas, filas, testes e observabilidade. Há mais de 4 anos também sustento um app Flutter em produção, com 80 mil+ usuários e 10+ marcas.",
       cta: "Ver o que ando fazendo",
@@ -334,7 +335,8 @@ const translations = {
       availability:
         "Open to freelance and remote full-time — I prefer real problems over polished pitches.",
       title: "A full stack dev who came from the factory floor",
-      highlight: "Node.js/TypeScript in production, Flutter with 10+ brands and AI applied to app support",
+      highlight: "Fullstack · Applied AI",
+      stackLine: "Node.js · NestJS · RAG · Agents",
       subtitle:
         "I build APIs and services in Node.js and TypeScript, with layered architecture, queues, tests and observability. For over 4 years I've also kept a Flutter app in production, with 80,000+ users and 10+ brands.",
       cta: "See what I'm building",

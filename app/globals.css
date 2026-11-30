@@ -3,54 +3,57 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Paleta azul-aço. Verde Matrix só em pontos de status (ver seção 3 do briefing). */
 :root {
-  --background: #1c1917;
-  --foreground: #e7e0d8;
-  --card: #292524;
-  --card-foreground: #e7e0d8;
-  --popover: #292524;
-  --popover-foreground: #e7e0d8;
-  --primary: #c4572a;
-  --primary-foreground: #1c1917;
-  --secondary: #292524;
-  --secondary-foreground: #e7e0d8;
-  --muted: #292524;
-  --muted-foreground: #a8a29e;
-  --accent: #d4a574;
-  --accent-foreground: #1c1917;
+  --background: #0b1a2e;
+  --foreground: #e8eef6;
+  --card: #12263f;
+  --card-foreground: #e8eef6;
+  --popover: #12263f;
+  --popover-foreground: #e8eef6;
+  --primary: #6fa8dc;
+  --primary-foreground: #0b1a2e;
+  --secondary: #12263f;
+  --secondary-foreground: #e8eef6;
+  --muted: #12263f;
+  --muted-foreground: #9fb0c6;
+  --accent: #6fa8dc;
+  --accent-foreground: #0b1a2e;
   --destructive: #ef4444;
-  --destructive-foreground: #e7e0d8;
-  --border: rgba(231, 224, 216, 0.1);
-  --input: rgba(231, 224, 216, 0.08);
-  --ring: #c4572a;
-  --chart-1: #c4572a;
-  --chart-2: #d4a574;
-  --chart-3: #a8a29e;
-  --chart-4: #78716c;
-  --chart-5: #57534e;
+  --destructive-foreground: #e8eef6;
+  --border: #1e3450;
+  --input: #1e3450;
+  --ring: #6fa8dc;
+  --matrix: #4ade80;
+  --chart-1: #6fa8dc;
+  --chart-2: #9fb0c6;
+  --chart-3: #1e3450;
+  --chart-4: #12263f;
+  --chart-5: #0b1a2e;
   --radius: 0.5rem;
 }
 
 .dark {
-  --background: #1c1917;
-  --foreground: #e7e0d8;
-  --card: #292524;
-  --card-foreground: #e7e0d8;
-  --popover: #292524;
-  --popover-foreground: #e7e0d8;
-  --primary: #c4572a;
-  --primary-foreground: #1c1917;
-  --secondary: #292524;
-  --secondary-foreground: #e7e0d8;
-  --muted: #292524;
-  --muted-foreground: #a8a29e;
-  --accent: #d4a574;
-  --accent-foreground: #1c1917;
+  --background: #0b1a2e;
+  --foreground: #e8eef6;
+  --card: #12263f;
+  --card-foreground: #e8eef6;
+  --popover: #12263f;
+  --popover-foreground: #e8eef6;
+  --primary: #6fa8dc;
+  --primary-foreground: #0b1a2e;
+  --secondary: #12263f;
+  --secondary-foreground: #e8eef6;
+  --muted: #12263f;
+  --muted-foreground: #9fb0c6;
+  --accent: #6fa8dc;
+  --accent-foreground: #0b1a2e;
   --destructive: #ef4444;
-  --destructive-foreground: #e7e0d8;
-  --border: rgba(231, 224, 216, 0.1);
-  --input: rgba(231, 224, 216, 0.08);
-  --ring: #c4572a;
+  --destructive-foreground: #e8eef6;
+  --border: #1e3450;
+  --input: #1e3450;
+  --ring: #6fa8dc;
+  --matrix: #4ade80;
 }
 
 @theme inline {
@@ -76,6 +79,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-matrix: var(--matrix);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

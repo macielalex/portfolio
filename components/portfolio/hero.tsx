@@ -18,14 +18,18 @@ export function Hero() {
     <section className="px-6 pt-36 pb-28 md:pt-44">
       <div className="mx-auto grid max-w-5xl items-end gap-16 md:grid-cols-[1fr_auto]">
         <div>
-          <p className="text-sm text-muted-foreground">{t.hero.availability}</p>
+          <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <span aria-hidden="true" className="text-matrix">●</span>
+            {t.hero.availability}
+          </p>
 
           <h1 className="mt-6 font-display text-6xl leading-[0.95] font-semibold tracking-tight text-foreground md:text-8xl">
             Alex Maciel
           </h1>
 
           <p className="mt-8 font-display text-2xl leading-snug text-primary md:text-3xl">{t.hero.title}</p>
-          <p className="mt-3 text-base text-foreground">{t.hero.highlight}</p>
+          <p className="mt-3 font-mono text-sm text-foreground">{t.hero.highlight}</p>
+          <p className="mt-1 font-mono text-sm text-muted-foreground">{t.hero.stackLine}</p>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.hero.subtitle}</p>
 
@@ -48,7 +52,7 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <figcaption className="mt-4 text-sm text-muted-foreground">{t.projects.whitelabel.title}</figcaption>
+          <figcaption className="mt-4 font-mono text-xs text-muted-foreground">{t.projects.whitelabel.title}</figcaption>
         </figure>
       </div>
     </section>
