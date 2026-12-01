@@ -8,6 +8,8 @@ const ICON_REPO_URL = "https://github.com/macielalex/dynamic_app_icon";
 const SCOREBOARD_REPO_URL = "https://github.com/macielalex/scoreboard";
 const SCOREBOARD_LIVE_URL = "https://euphonious-meringue-41868f.netlify.app/";
 const OFFICE_REPO_URL = "https://github.com/macielalex/escritorio-pessoal";
+const SAAS_DEMO_URL = "https://macielalex.github.io/saas-benefits-platform/";
+const SAAS_REPO_URL = "https://github.com/macielalex/saas-benefits-platform";
 
 type Link = { label: string; href: string; ariaLabel?: string };
 
@@ -17,6 +19,7 @@ type Project = {
   followUp?: string;
   result?: string;
   links: Link[];
+  image?: { src: string; alt: string };
 };
 
 function LinkRow({ links }: { links: Link[] }) {
@@ -45,6 +48,16 @@ export function ProjectList() {
 
   // Ordem por prioridade: backend e arquitetura primeiro.
   const projects: Project[] = [
+    {
+      name: t.projects.saasBenefits.title,
+      body: t.projects.saasBenefits.description,
+      result: t.projects.saasBenefits.result,
+      image: { src: "/projects/saas-benefits-fluxo.gif", alt: t.projects.saasBenefits.gifAlt },
+      links: [
+        { label: t.projects.saasBenefits.demoLabel, href: SAAS_DEMO_URL, ariaLabel: t.projects.saasBenefits.demoAriaLabel },
+        { label: t.projects.saasBenefits.githubLabel, href: SAAS_REPO_URL, ariaLabel: t.projects.saasBenefits.githubAriaLabel },
+      ],
+    },
     {
       name: t.projects.whitelabel.title,
       body: t.projects.whitelabel.description,
@@ -107,6 +120,16 @@ export function ProjectList() {
               <p className="mt-3 leading-relaxed text-muted-foreground">{project.body}</p>
               {project.followUp && <p className="mt-3 leading-relaxed text-muted-foreground">{project.followUp}</p>}
               {project.result && <p className="mt-3 leading-relaxed text-foreground/90">{project.result}</p>}
+              {project.image && (
+                <img
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={800}
+                  height={495}
+                  loading="lazy"
+                  className="mt-6 w-full rounded-md border border-border"
+                />
+              )}
               <LinkRow links={project.links} />
             </li>
           ))}

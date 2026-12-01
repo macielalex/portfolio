@@ -151,6 +151,19 @@ const translations = {
         liveAriaLabel:
           "Placar de Vôlei em produção no Netlify, link externo abre em nova aba",
       },
+      saasBenefits: {
+        title: "SaaS de benefícios multi-tenant",
+        badge: "Projeto pessoal",
+        description:
+          "Plataforma B2B em que o RH de cada empresa inclui colaboradores em benefícios por CSV. A importação roda de forma assíncrona, com validação, retry e fila de mortas (DLQ).",
+        result:
+          "Cinco serviços com banco por serviço, validação de JWT via JWKS, tempo real por empresa e traces de ponta a ponta no OpenTelemetry. 19 testes unitários, 18 de integração e 6 de ponta a ponta.",
+        demoLabel: "Ver demonstração",
+        demoAriaLabel: "Demonstração do SaaS de benefícios, link externo abre em nova aba",
+        githubLabel: "Ver no GitHub",
+        githubAriaLabel: "Repositório saas-benefits-platform no GitHub, link externo abre em nova aba",
+        gifAlt: "Animação do fluxo: envio de CSV, importação concluída, falha com o motivo e monitoramento",
+      },
     },
     stack: {
       title: "Stack por área",
@@ -469,6 +482,19 @@ const translations = {
         liveLabel: "View live",
         liveAriaLabel:
           "Volleyball Scoreboard live on Netlify, external link opens in a new tab",
+      },
+      saasBenefits: {
+        title: "Multi-tenant benefits SaaS",
+        badge: "Personal project",
+        description:
+          "B2B platform where each company's HR enrolls employees in benefits from a CSV. Imports run asynchronously, with validation, retries and a dead-letter queue (DLQ).",
+        result:
+          "Five services with a database per service, JWT validation via JWKS, real-time updates per company and end-to-end traces with OpenTelemetry. 19 unit tests, 18 integration tests and 6 end-to-end tests.",
+        demoLabel: "View demo",
+        demoAriaLabel: "Benefits SaaS demo, external link opens in a new tab",
+        githubLabel: "View on GitHub",
+        githubAriaLabel: "saas-benefits-platform repository on GitHub, external link opens in a new tab",
+        gifAlt: "Flow animation: CSV upload, completed import, failure with reason and monitoring",
       },
     },
     stack: {
