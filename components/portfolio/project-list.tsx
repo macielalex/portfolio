@@ -10,6 +10,7 @@ const SCOREBOARD_LIVE_URL = "https://euphonious-meringue-41868f.netlify.app/";
 const OFFICE_REPO_URL = "https://github.com/macielalex/escritorio-pessoal";
 const SAAS_DEMO_URL = "https://macielalex.github.io/saas-benefits-platform/";
 const SAAS_REPO_URL = "https://github.com/macielalex/saas-benefits-platform";
+const SAAS_ADR_URL = "https://github.com/macielalex/saas-benefits-platform/tree/main/docs/adr";
 
 type Link = { label: string; href: string; ariaLabel?: string };
 
@@ -56,6 +57,7 @@ export function ProjectList() {
       links: [
         { label: t.projects.saasBenefits.demoLabel, href: SAAS_DEMO_URL, ariaLabel: t.projects.saasBenefits.demoAriaLabel },
         { label: t.projects.saasBenefits.githubLabel, href: SAAS_REPO_URL, ariaLabel: t.projects.saasBenefits.githubAriaLabel },
+        { label: t.projects.saasBenefits.decisionsLabel, href: SAAS_ADR_URL, ariaLabel: t.projects.saasBenefits.decisionsAriaLabel },
       ],
     },
     {

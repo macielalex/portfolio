@@ -155,10 +155,12 @@ const translations = {
         title: "SaaS de benefícios multi-tenant",
         badge: "Projeto pessoal",
         description:
-          "Plataforma B2B em que o RH de cada empresa inclui colaboradores em benefícios por CSV. A importação roda de forma assíncrona, com validação, retry e fila de mortas (DLQ).",
+          "Como separar responsabilidades num SaaS multi-tenant para que uma empresa nunca afete a outra, e como cada decisão de arquitetura foi tomada com alternativas e trade-offs explícitos.",
         result:
-          "Cinco serviços com banco por serviço, validação de JWT via JWKS, tempo real por empresa e traces de ponta a ponta no OpenTelemetry. 19 testes unitários, 18 de integração e 6 de ponta a ponta.",
+          "Fila gerenciada com DLQ em vez de Kafka, pelo custo operacional. Um banco por serviço, para não acoplar esquemas. Tenant vindo do token, nunca do cliente. Segredos obrigatórios em produção e limite de tentativas no login. Cada decisão tem contexto, alternativas e consequências registrados.",
         demoLabel: "Ver demonstração",
+        decisionsLabel: "Ver decisões de arquitetura",
+        decisionsAriaLabel: "Registros de decisões de arquitetura (ADRs) no GitHub, link externo abre em nova aba",
         demoAriaLabel: "Demonstração do SaaS de benefícios, link externo abre em nova aba",
         githubLabel: "Ver no GitHub",
         githubAriaLabel: "Repositório saas-benefits-platform no GitHub, link externo abre em nova aba",
@@ -487,10 +489,12 @@ const translations = {
         title: "Multi-tenant benefits SaaS",
         badge: "Personal project",
         description:
-          "B2B platform where each company's HR enrolls employees in benefits from a CSV. Imports run asynchronously, with validation, retries and a dead-letter queue (DLQ).",
+          "How to split responsibilities in a multi-tenant SaaS so one company never affects another, and how each architecture decision was made with explicit alternatives and trade-offs.",
         result:
-          "Five services with a database per service, JWT validation via JWKS, real-time updates per company and end-to-end traces with OpenTelemetry. 19 unit tests, 18 integration tests and 6 end-to-end tests.",
+          "Managed queue with a DLQ instead of Kafka, for operational cost. One database per service, so schemas stay decoupled. Tenant taken from the token, never from the client. Mandatory secrets in production and login attempt limits. Every decision has its context, alternatives and consequences recorded.",
         demoLabel: "View demo",
+        decisionsLabel: "View architecture decisions",
+        decisionsAriaLabel: "Architecture decision records (ADRs) on GitHub, external link opens in a new tab",
         demoAriaLabel: "Benefits SaaS demo, external link opens in a new tab",
         githubLabel: "View on GitHub",
         githubAriaLabel: "saas-benefits-platform repository on GitHub, external link opens in a new tab",
