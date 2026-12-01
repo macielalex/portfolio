@@ -151,6 +151,21 @@ const translations = {
         liveAriaLabel:
           "Placar de Vôlei em produção no Netlify, link externo abre em nova aba",
       },
+      saasBenefits: {
+        title: "SaaS de benefícios multi-tenant",
+        badge: "Projeto pessoal",
+        description:
+          "Como separar responsabilidades num SaaS multi-tenant para que uma empresa nunca afete a outra, e como cada decisão de arquitetura foi tomada com alternativas e trade-offs explícitos.",
+        result:
+          "Fila gerenciada com DLQ em vez de Kafka, pelo custo operacional. Um banco por serviço, para não acoplar esquemas. Tenant vindo do token, nunca do cliente. Segredos obrigatórios em produção e limite de tentativas no login. Cada decisão tem contexto, alternativas e consequências registrados.",
+        demoLabel: "Ver demonstração",
+        decisionsLabel: "Ver decisões de arquitetura",
+        decisionsAriaLabel: "Registros de decisões de arquitetura (ADRs) no GitHub, link externo abre em nova aba",
+        demoAriaLabel: "Demonstração do SaaS de benefícios, link externo abre em nova aba",
+        githubLabel: "Ver no GitHub",
+        githubAriaLabel: "Repositório saas-benefits-platform no GitHub, link externo abre em nova aba",
+        gifAlt: "Animação do fluxo: envio de CSV, importação concluída, falha com o motivo e monitoramento",
+      },
     },
     stack: {
       title: "Stack por área",
@@ -469,6 +484,21 @@ const translations = {
         liveLabel: "View live",
         liveAriaLabel:
           "Volleyball Scoreboard live on Netlify, external link opens in a new tab",
+      },
+      saasBenefits: {
+        title: "Multi-tenant benefits SaaS",
+        badge: "Personal project",
+        description:
+          "How to split responsibilities in a multi-tenant SaaS so one company never affects another, and how each architecture decision was made with explicit alternatives and trade-offs.",
+        result:
+          "Managed queue with a DLQ instead of Kafka, for operational cost. One database per service, so schemas stay decoupled. Tenant taken from the token, never from the client. Mandatory secrets in production and login attempt limits. Every decision has its context, alternatives and consequences recorded.",
+        demoLabel: "View demo",
+        decisionsLabel: "View architecture decisions",
+        decisionsAriaLabel: "Architecture decision records (ADRs) on GitHub, external link opens in a new tab",
+        demoAriaLabel: "Benefits SaaS demo, external link opens in a new tab",
+        githubLabel: "View on GitHub",
+        githubAriaLabel: "saas-benefits-platform repository on GitHub, external link opens in a new tab",
+        gifAlt: "Flow animation: CSV upload, completed import, failure with reason and monitoring",
       },
     },
     stack: {
